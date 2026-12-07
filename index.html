@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بنك التدريبات الإملائية</title>
+<meta name="description" content="بنك التدريبات الإملائية الإلكترونية ذات التغذية الراجعة الفورية – مؤسسة الشعلة للتعليم والتطوير">
+<link rel="icon" href="1796660047711_image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf4,#1a1110);--card:light-dark(#fff,#26191a);--ink:light-dark(#2a1416,#f6ece6);--mute:light-dark(#6f5a58,#c2aba6);--line:light-dark(#ecdcd2,#3e2b2b);--deep:#7a1426;--deep2:light-dark(#7a1426,#e2667a);--flame:#e8611a;--gold:#f2b632;--ok:light-dark(#1f7a4d,#5fd39a);--okbg:light-dark(#e8f6ee,#173226);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fdecea,#3a1a19);--soft:light-dark(#fbefe6,#2f1f1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{min-height:46px;padding:0 20px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.pri{background:var(--deep);border-color:var(--deep);color:#fff}
+.btn.fl{background:var(--flame);border-color:var(--flame);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,26px)}
+.mute{color:var(--mute)}
+.ar{font-family:Amiri,serif;font-size:1.2em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap;padding-block:10px}
+.top .lg{background:#fff;border-radius:12px;padding:4px 6px;display:grid}
+.top .lg img{height:48px;width:auto;display:block}
+.top .nm{flex:1 1 200px;line-height:1.3}
+.top .nm b{display:block;font-size:18px}
+.top .nm span{font-size:14px;color:#f6dcd6}
+.top .who{font-size:15px;color:#f6dcd6}
+.top .btn{min-height:40px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="lg"><img src="1796660047711_image.png" alt="شعار مؤسسة الشعلة"></span>
+    <div class="nm"><b>بنك التدريبات الإملائية</b><span>مؤسسة الشعلة للتعليم والتطوير · الصف العاشر</span></div>
+    <span class="who" id="who"></span>
+    <button class="btn" id="blog" hidden>سجل أخطائي</button>
+    <button class="btn" id="bout" hidden>خروج</button>
+  </div>
+</header>
+<div id="demo" hidden style="background:var(--gold);color:#2a1416;text-align:center;font-size:14px;padding:6px 12px;font-weight:700">وضع التجربة: البيانات تُحفظ على هذا الجهاز فقط حتى تُربط المنصة بجدول Google</div>
+
+<style>
+.login{display:grid;place-items:center;padding:clamp(28px,6vw,72px) 16px}
+.login .card{width:100%;max-width:440px}
+.login h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.login label{display:block;font-weight:700;margin:14px 0 6px}
+.login input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:16px}
+.err{color:var(--bad);font-weight:700;min-height:1.7em;margin-top:10px}
+.swap{background:none;border:0;color:var(--deep2);font-weight:700;text-decoration:underline;padding:8px 0;min-height:44px}
+.flame{display:block;margin:0 auto 10px;width:64px;height:64px}
+.credit{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;text-align:center;font-size:15px;color:var(--mute)}.credit b{color:var(--deep2)}
+</style>
+<main id="vLogin" class="login">
+  <form class="card" id="flogin" autocomplete="on">
+    <svg class="flame" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8611a"/><stop offset="1" stop-color="#f2b632"/></linearGradient></defs><path d="M32 4c8 10 14 17 12 26-1 7-6 12-12 12s-12-4-13-10c-2-8 3-13 6-17 1 5 3 7 5 8-1-6 0-12 2-19z" fill="url(#fg)"/><path d="M14 48q18-6 36 0v8q-18-6-36 0z" fill="#7a1426"/></svg>
+    <h1 id="lt">دخول الطالب</h1>
+    <p class="mute" id="ls" style="margin:0">اكتب اسم المستخدم وكلمة المرور اللذين أعطاك إياهما معلمك.</p>
+    <div id="ustu">
+      <label for="lu">اسم المستخدم</label>
+      <input id="lu" name="username" autocomplete="username" dir="ltr" autocapitalize="none" spellcheck="false">
+    </div>
+    <label for="lp">كلمة المرور</label>
+    <input id="lp" name="password" type="password" autocomplete="current-password" dir="ltr">
+    <div class="err" id="lerr" role="alert"></div>
+    <button class="btn pri" style="width:100%" id="lbtn">دخول</button>
+    <button type="button" class="swap" id="lswap">دخول المعلم (المشرف)</button>
+    <div class="credit">إعداد وتطوير: <b>المعلم أحمد الملحم</b></div>
+  </form>
+</main>
+
+<style>
+.home{padding:clamp(20px,4vw,44px) 0}
+.hello{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-bottom:22px}
+.hello h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 4px}
+.meter{min-width:220px}
+.meter .bar{height:12px;border-radius:8px;background:var(--soft);overflow:hidden;margin-top:6px}
+.meter .bar span{display:block;height:100%;background:var(--flame)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tc{display:grid;gap:8px;text-align:start;align-content:start}
+.tc .n{width:44px;height:44px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.tc h3{margin:0;font-size:20px;line-height:1.35}
+.tc .st{font-size:15px;font-weight:700}
+.tc .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.done{color:var(--ok)}
+@media(max-width:640px){.hello{grid-template-columns:1fr}}
+</style>
+<main id="vHome" class="home" hidden><div class="wrap">
+  <div class="hello">
+    <div><h2 id="hname"></h2><p class="mute" style="margin:0">في كل تدريب: اقرأ الدرس، ثم أجب عن عشرة أسئلة، وبعد كل إجابة يظهر لك شرح القاعدة فورًا.</p></div>
+    <div class="meter card" style="padding:14px 18px"><div id="hprog" style="font-weight:700"></div><div class="bar"><span id="hbar"></span></div></div>
+  </div>
+  <div class="tgrid" id="tgrid"></div>
+</div></main>
+
+<style>
+.lesson{padding:clamp(20px,4vw,44px) 0}
+.lesson h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:4px 0 10px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0}
+.ladder div{border-radius:14px;padding:12px 8px;text-align:center;color:#fff;font-weight:700;line-height:1.3}
+.ladder b{display:block;font-size:30px;font-family:Amiri,serif}
+.rules{display:grid;gap:12px;margin:18px 0}
+.rule{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px 18px;padding:14px 18px;border-radius:14px;background:var(--soft)}
+.rule h4{margin:0;font-size:18px;color:var(--deep2)}
+.rule p{margin:0}
+.rule .ex{grid-column:2;font-family:Amiri,serif;font-size:1.25em}
+.exs{display:grid;gap:10px;margin:8px 0 18px}
+.exr{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 16px;border:1.5px solid var(--line);border-radius:14px}
+.exr .w{color:var(--bad);text-decoration:line-through;font-family:Amiri,serif;font-size:1.25em}
+.exr .r{color:var(--ok);font-family:Amiri,serif;font-size:1.25em;font-weight:700}
+.tip{border-inline-start:5px solid var(--gold);padding:10px 16px;background:var(--card);border-radius:10px;margin-bottom:20px}
+@media(max-width:640px){.rule{grid-template-columns:1fr}.rule .ex{grid-column:1}.ladder{grid-template-columns:repeat(2,1fr)}}
+</style>
+<main id="vLesson" class="lesson" hidden><div class="wrap" id="lwrap"></div></main>
+
+<style>
+.quiz{padding:clamp(16px,3vw,32px) 0}
+.qtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots i{width:26px;height:8px;border-radius:6px;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.no{background:var(--bad)}.dots i.cur{background:var(--flame)}
+.qp{font-size:20px;font-weight:700;margin:0 0 14px}
+.sent{font-family:Amiri,serif;font-size:1.5em;line-height:1.9;margin:4px 0 16px}
+.sent mark{background:var(--badbg);color:var(--bad);padding:0 6px;border-radius:6px;border-bottom:2px dashed var(--bad)}
+.gap{display:inline-block;min-width:1.4em;text-align:center;border-bottom:3px solid var(--flame);color:var(--flame);font-weight:700}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.opt{min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-family:Amiri,serif;font-size:1.35em;padding:6px 14px}
+.opt.letters{font-size:1.8em}
+.opt.sel{border-color:var(--deep2);background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--deep2)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.fixin{width:100%;max-width:360px;min-height:54px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-family:Amiri,serif;font-size:1.4em}
+.cls{display:grid;gap:10px}
+.crow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px}
+.crow .wd{font-family:Amiri,serif;font-size:1.35em;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:15px;font-weight:700}
+.chip.sel{background:var(--deep);border-color:var(--deep);color:#fff}
+.crow.right{border-color:var(--ok);background:var(--okbg)}.crow.wrong{border-color:var(--bad);background:var(--badbg)}
+.mrow{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px}
+.mrow select{min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px;width:100%}
+.mrow.right{border-color:var(--ok);background:var(--okbg)}.mrow.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:18px;border-radius:14px;padding:14px 18px;border:1.5px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}
+.fb.no{background:var(--badbg);border-color:var(--bad)}
+.fb b{display:block;font-size:19px}
+.fb.ok b{color:var(--ok)}.fb.no b{color:var(--bad)}
+.qact{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+@media(max-width:600px){.crow,.mrow{grid-template-columns:1fr}}
+</style>
+<main id="vQuiz" class="quiz" hidden><div class="wrap">
+  <div class="qtop"><div><b id="qtt"></b> <span class="mute" id="qnum"></span></div><div class="dots" id="dots"></div></div>
+  <div class="card" id="qcard"></div>
+</div></main>
+
+<style>
+.res{padding:clamp(20px,4vw,44px) 0}
+.rtop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:20px}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--flame) calc(var(--p)*1%),var(--soft) 0)}
+.ring div{width:116px;height:116px;border-radius:50%;background:var(--bg);display:grid;place-items:center;text-align:center;line-height:1.2}
+.ring b{font-size:34px;font-variant-numeric:tabular-nums}
+.res h2{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 6px}
+.wl{display:grid;gap:10px;margin:14px 0}
+.wi{padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);border-inline-start:6px solid var(--bad);background:var(--card)}
+.wi .a{font-size:15px;margin:4px 0}
+.wi .a s{color:var(--bad)}.wi .a strong{color:var(--ok)}
+.wi .rl{font-size:15px;color:var(--mute)}
+.ract{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.saving{font-size:14px;color:var(--mute)}
+@media(max-width:600px){.rtop{grid-template-columns:1fr;justify-items:center;text-align:center}}
+</style>
+<main id="vRes" class="res" hidden><div class="wrap" id="rwrap"></div></main>
+
+<main id="vLog" class="res" hidden><div class="wrap" id="logwrap"></div></main>
+
+<style>
+.adm{padding:clamp(16px,3vw,36px) 0}
+.adm h2{font-size:clamp(26px,3.5vw,36px);line-height:1.15;margin:0 0 4px}
+.fil{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}
+.fil label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.fil select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{padding:14px 18px}
+.kpi b{display:block;font-size:30px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.adm h3{margin:0 0 12px;font-size:20px}
+.brow{display:grid;grid-template-columns:13em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px;margin-bottom:10px}
+.brow .tr{height:14px;background:var(--soft);border-radius:8px;overflow:hidden}
+.brow .tr span{display:block;height:100%;background:var(--bad)}
+.brow .v{text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}
+th{background:var(--soft);font-weight:700;position:sticky;top:0}
+td.num{text-align:center;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;min-width:3.2em;text-align:center;border-radius:8px;padding:2px 6px;font-weight:700;font-size:14px}
+.hi{background:var(--okbg);color:var(--ok)}.md{background:light-dark(#fff4dc,#3a2e14);color:light-dark(#8a5a00,#f2c46a)}.lo{background:var(--badbg);color:var(--bad)}
+.miss td{white-space:normal}
+@media(max-width:820px){.two{grid-template-columns:1fr}.brow{grid-template-columns:9em minmax(0,1fr) 3.5em}}
+</style>
+<main id="vAdmin" class="adm" hidden><div class="wrap" id="awrap"></div></main>
+
+<footer style="text-align:center;padding:22px 16px;font-size:14px;color:var(--mute)">مؤسسة الشعلة للتعليم والتطوير · إعداد وتطوير: المعلم أحمد الملحم</footer>
+<div id="toast" role="status" style="position:fixed;bottom:18px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;z-index:30" hidden></div>
+
+<script>
+/* ================== بنك التدريبات الإملائية ==================
+   ستة تدريبات وفق جدول (7) في البحث. لكل تدريب: درس ثم عشرة أسئلة متدرجة.
+   أنواع الأسئلة:
+   mcq      اختيار من متعدد      o: الخيارات (الأول هو الصحيح، وتُخلط تلقائيًا)
+   complete إكمال الكلمة         s: الجملة وفيها ⬚ مكان الحرف، o: الحروف (الأول صحيح)، w: الكلمة كاملة
+   fix      تصويب الخطأ          s: الجملة، w: الكلمة الخاطئة كما في الجملة، acc: الإجابات المقبولة
+   classify تصنيف الكلمات        cats: الفئات، items: [الكلمة، رقم الفئة]
+   match    مطابقة               pairs: [العنصر، ما يطابقه]
+   c: نوع الخطأ (أحد الأنواع الخمسة في البحث)، fb: التغذية الراجعة (شرح القاعدة)
+*/
+const CATS=["الهمزة المتوسطة على الألف والواو","الهمزة المتوسطة على النبرة","الهمزة المتطرفة","التاء المربوطة والهاء","التاء المربوطة والمفتوحة"];
+
+const TRAININGS=[
+{id:1,title:"الهمزة المتوسطة على الألف والواو",types:"اختيار من متعدد، تصويب الخطأ",
+lesson:{
+ intro:"الهمزة المتوسطة هي التي تقع في وسط الكلمة. ولا نحفظ رسمها حفظًا، بل نوازن بين حركتها وحركة الحرف الذي قبلها، ثم نكتبها على الحرف الذي يناسب أقوى الحركتين.",
+ strength:true,
+ rules:[
+  ["تُكتب على الألف (أ)","إذا كانت الفتحة أقوى الحركتين.","رَأْس · سَأَل · مَسْأَلة · يَأْكُل"],
+  ["تُكتب على الواو (ؤ)","إذا كانت الضمة أقوى الحركتين.","سُؤَال · مُؤْمِن · فُؤَاد · يَؤُمّ"],
+  ["حالة خاصة","الهمزة المضمومة بعد ألف ساكنة تُكتب على الواو.","تَفَاؤُل · تَشَاؤُم"]
+ ],
+ examples:[["تفائل","تفاؤل","الهمزة مضمومة وما قبلها ألف ساكنة، والضمة أقوى من السكون."],["مسئلة","مسألة","الهمزة مفتوحة بعد ساكن، والفتحة أقوى من السكون."]],
+ tip:"اسأل نفسك سؤالين: ما حركة الهمزة؟ وما حركة الحرف قبلها؟ ثم اختر الأقوى."
+},
+questions:[
+{id:"1-1",type:"mcq",c:0,q:"اختر الكتابة الصحيحة:",o:["رَأْس","رَؤْس","رَئْس","رَءْس"],fb:"الهمزة ساكنة وما قبلها مفتوح، والفتحة أقوى من السكون، فتُكتب على الألف: رَأْس."},
+{id:"1-2",type:"mcq",c:0,q:"اختر الكتابة الصحيحة:",o:["سُؤَال","سُأَال","سُئَال","سُءَال"],fb:"الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة، فتُكتب على الواو: سُؤَال."},
+{id:"1-3",type:"mcq",c:0,q:"اختر الكتابة الصحيحة:",o:["مَسْأَلة","مَسْئَلة","مَسْؤَلة","مَسْءَلة"],fb:"الهمزة مفتوحة وما قبلها ساكن، والفتحة أقوى من السكون، فتُكتب على الألف: مَسْأَلة."},
+{id:"1-4",type:"mcq",c:0,q:"اختر الكتابة الصحيحة:",o:["مُؤْمِن","مُأْمِن","مُئْمِن","مُءْمِن"],fb:"الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون، فتُكتب على الواو: مُؤْمِن."},
+{id:"1-5",type:"mcq",c:0,q:"اختر الكتابة الصحيحة:",o:["تَفَاؤُل","تَفَائُل","تَفَاأُل","تَفَاءُل"],fb:"الهمزة مضمومة وما قبلها ألف ساكنة، والضمة أقوى من السكون، فتُكتب على الواو: تَفَاؤُل."},
+{id:"1-6",type:"fix",c:0,s:"يئكلُ الطفلُ طعامَه.",w:"يئكلُ",acc:["يأكل"],fb:"الهمزة ساكنة وما قبلها مفتوح، والفتحة أقوى، فتُكتب على الألف: يأكلُ."},
+{id:"1-7",type:"fix",c:0,s:"قدّمَ الطالبُ رئيَه في المسألة.",w:"رئيَه",acc:["رأيه"],fb:"الهمزة ساكنة وما قبلها مفتوح (رَأْي)، والفتحة أقوى من السكون، فتُكتب على الألف: رأيَه."},
+{id:"1-8",type:"fix",c:0,s:"المُئمنُ صادقُ الوعد.",w:"المُئمنُ",acc:["المؤمن","مؤمن"],fb:"الهمزة ساكنة وما قبلها مضموم، والضمة أقوى، فتُكتب على الواو: المُؤمنُ."},
+{id:"1-9",type:"fix",c:0,s:"يسئلُ الطالبُ معلّمَه عن الدرس.",w:"يسئلُ",acc:["يسأل"],fb:"الهمزة مفتوحة وما قبلها ساكن (يَسْأَل)، والفتحة أقوى من السكون، فتُكتب على الألف: يسألُ."},
+{id:"1-10",type:"mcq",c:0,q:"لماذا كُتبت الهمزة على الواو في كلمة (فُؤَاد)؟",o:["لأنها مفتوحة وما قبلها مضموم، والضمة أقوى من الفتحة","لأنها مضمومة وما قبلها مفتوح","لأنها ساكنة وما قبلها مفتوح","لأنها في آخر الكلمة"],fb:"في (فُؤَاد) الهمزة مفتوحة، والفاء قبلها مضمومة، والضمة أقوى من الفتحة، فكُتبت على الواو."}
+]},
+
+{id:2,title:"الهمزة المتوسطة على النبرة",types:"اختيار من متعدد، إكمال الكلمة",
+lesson:{
+ intro:"الكسرة أقوى الحركات جميعًا؛ لذلك متى وُجدت الكسرة في الموازنة كُتبت الهمزة المتوسطة على نبرة (ئ)، سواء أكانت الكسرة على الهمزة نفسها أم على الحرف الذي قبلها.",
+ strength:true,
+ rules:[
+  ["الهمزة مكسورة","تُكتب على نبرة مهما كانت حركة ما قبلها.","سُئِل · أَسْئِلة · قائِد · يَطْمَئِنّ"],
+  ["ما قبلها مكسور","تُكتب على نبرة مهما كانت حركة الهمزة.","بِئْر · فِئَة · رِئَة · مِئْذَنة"],
+  ["ما قبلها ياء ساكنة","تُكتب الهمزة على نبرة.","هَيْئَة · بِيئَة"]
+ ],
+ examples:[["سؤِل","سُئِل","الهمزة مكسورة، والكسرة أقوى الحركات، فتُكتب على نبرة."],["قاءد","قائد","الهمزة مكسورة بعد ألف ساكنة، فتُكتب على نبرة."]],
+ tip:"إذا رأيت كسرة على الهمزة أو قبلها مباشرة فاكتبها على نبرة ولا تتردد."
+},
+questions:[
+{id:"2-1",type:"complete",c:1,s:"شربنا من بـ⬚ـر عميقة.",o:["ئ","أ","ؤ","ء"],w:"بِئْر",fb:"الهمزة ساكنة وما قبلها مكسور، والكسرة أقوى الحركات، فتُكتب على نبرة: بِئْر."},
+{id:"2-2",type:"complete",c:1,s:"شاركتْ فـ⬚ـة من الطلاب في المسابقة.",o:["ئ","أ","ؤ","ء"],w:"فِئَة",fb:"الهمزة مفتوحة وما قبلها مكسور، والكسرة أقوى، فتُكتب على نبرة: فِئَة."},
+{id:"2-3",type:"complete",c:1,s:"سُـ⬚ـل المعلمُ عن الدرس.",o:["ئ","ؤ","أ","ء"],w:"سُئِل",fb:"الهمزة مكسورة وما قبلها مضموم، والكسرة أقوى الحركات، فتُكتب على نبرة: سُئِل."},
+{id:"2-4",type:"complete",c:1,s:"كانت أسـ⬚ـلة الاختبار واضحة.",o:["ئ","أ","ؤ","ء"],w:"أَسْئِلة",fb:"الهمزة مكسورة وما قبلها ساكن، والكسرة أقوى، فتُكتب على نبرة: أَسْئِلة."},
+{id:"2-5",type:"mcq",c:1,q:"اختر الكتابة الصحيحة:",o:["مِئْذَنة","مِأْذَنة","مِؤْذَنة","مِءْذَنة"],fb:"الهمزة ساكنة وما قبلها مكسور، والكسرة أقوى، فتُكتب على نبرة: مِئْذَنة."},
+{id:"2-6",type:"mcq",c:1,q:"اختر الكتابة الصحيحة:",o:["رِئَة","رِأَة","رِؤَة","رِءَة"],fb:"الهمزة مفتوحة وما قبلها مكسور، والكسرة أقوى من الفتحة، فتُكتب على نبرة: رِئَة."},
+{id:"2-7",type:"mcq",c:1,q:"اختر الكتابة الصحيحة:",o:["هَيْئَة","هَيْأَة","هَيْؤَة","هَيْءَة"],fb:"الهمزة مفتوحة وقبلها ياء ساكنة، فتُكتب على نبرة: هَيْئَة."},
+{id:"2-8",type:"complete",c:1,s:"يَطْمَـ⬚ـنُّ قلبُ المؤمن بذكر الله.",o:["ئ","أ","ؤ","ء"],w:"يَطْمَئِنّ",fb:"الهمزة مكسورة وما قبلها ساكن، والكسرة أقوى، فتُكتب على نبرة: يَطْمَئِنّ."},
+{id:"2-9",type:"complete",c:1,s:"رفع قا⬚ـد الفريق الكأس.",o:["ئ","ء","أ","ؤ"],w:"قائِد",fb:"الهمزة مكسورة وما قبلها ألف ساكنة، والكسرة أقوى، فتُكتب على نبرة: قائِد."},
+{id:"2-10",type:"mcq",c:1,q:"لماذا كُتبت الهمزة على نبرة في كلمة (بِيئَة)؟",o:["لأن قبلها ياءً ساكنة","لأنها مضمومة","لأن ما قبلها مضموم","لأنها في آخر الكلمة"],fb:"الهمزة في (بِيئَة) مفتوحة وقبلها ياء ساكنة، والقاعدة أن تُكتب حينئذٍ على نبرة."}
+]},
+
+{id:3,title:"الهمزة المتطرفة",types:"اختيار من متعدد، تصنيف الكلمات",
+lesson:{
+ intro:"الهمزة المتطرفة هي التي تقع في آخر الكلمة. ورسمها أسهل من المتوسطة؛ لأننا لا ننظر إلى حركتها، بل إلى حركة الحرف الذي قبلها فقط.",
+ strength:false,
+ rules:[
+  ["ما قبلها مفتوح","تُكتب على الألف (أ).","قَرَأَ · مَبْدَأ · مَلْجَأ · مَنْشَأ"],
+  ["ما قبلها مضموم","تُكتب على الواو (ؤ).","تَبَاطُؤ · لُؤْلُؤ · تَكَافُؤ · يَجْرُؤ"],
+  ["ما قبلها مكسور","تُكتب على ياء غير منقوطة (ئ).","شاطِئ · قارِئ · ناشِئ · المَوَانِئ"],
+  ["ما قبلها ساكن","تُكتب مفردة على السطر (ء)، ومنه الألف والواو والياء الساكنة.","جُزْء · دِفْء · سَمَاء · ضَوْء · شَيْء"]
+ ],
+ examples:[["شاطيء","شاطئ","ما قبل الهمزة مكسور، فتُكتب على ياء غير منقوطة، ولا تُكتب ياء ثم همزة."],["جزؤ","جزء","ما قبل الهمزة ساكن، فتُكتب على السطر."]],
+ tip:"غطِّ الهمزة بإصبعك وانظر إلى الحرف الذي قبلها: حركته وحدها تحدد رسمها."
+},
+questions:[
+{id:"3-1",type:"mcq",c:2,q:"اختر الكتابة الصحيحة:",o:["شاطئ","شاطيء","شاطأ","شاطؤ"],fb:"ما قبل الهمزة مكسور، فتُكتب على ياء غير منقوطة: شاطئ."},
+{id:"3-2",type:"mcq",c:2,q:"اختر الكتابة الصحيحة:",o:["قَرَأَ","قَرَءَ","قَرَئَ","قَرَؤَ"],fb:"ما قبل الهمزة مفتوح، فتُكتب على الألف: قَرَأَ."},
+{id:"3-3",type:"mcq",c:2,q:"اختر الكتابة الصحيحة:",o:["تَبَاطُؤ","تَبَاطُء","تَبَاطُئ","تَبَاطُأ"],fb:"ما قبل الهمزة مضموم، فتُكتب على الواو: تَبَاطُؤ."},
+{id:"3-4",type:"mcq",c:2,q:"اختر الكتابة الصحيحة:",o:["جُزْء","جُزْؤ","جُزْأ","جُزْئ"],fb:"ما قبل الهمزة ساكن، فتُكتب مفردة على السطر: جُزْء."},
+{id:"3-5",type:"mcq",c:2,q:"اختر الكتابة الصحيحة:",o:["مَبْدَأ","مَبْدَء","مَبْدَئ","مَبْدَؤ"],fb:"ما قبل الهمزة مفتوح، فتُكتب على الألف: مَبْدَأ."},
+{id:"3-6",type:"classify",c:2,q:"صنّف الكلمات حسب رسم الهمزة المتطرفة:",cats:["على الألف","على الواو","على الياء","على السطر"],items:[["مَلْجَأ",0],["لُؤْلُؤ",1],["قارِئ",2],["دِفْء",3]],fb:"مَلْجَأ: قبلها فتح. لُؤْلُؤ: قبلها ضم. قارِئ: قبلها كسر. دِفْء: قبلها سكون."},
+{id:"3-7",type:"classify",c:2,q:"صنّف الكلمات حسب رسم الهمزة المتطرفة:",cats:["على الألف","على الواو","على الياء","على السطر"],items:[["يَقْرَأ",0],["التَّكَافُؤ",1],["ناشِئ",2],["سَمَاء",3]],fb:"يَقْرَأ: قبلها فتح. التَّكَافُؤ: قبلها ضم. ناشِئ: قبلها كسر. سَمَاء: قبلها ألف ساكنة."},
+{id:"3-8",type:"mcq",c:2,q:"اختر الكتابة الصحيحة:",o:["ضَوْء","ضَوْؤ","ضَوْأ","ضَوْئ"],fb:"ما قبل الهمزة واو ساكنة، فتُكتب مفردة على السطر: ضَوْء."},
+{id:"3-9",type:"classify",c:2,q:"صنّف الكلمات حسب رسم الهمزة المتطرفة:",cats:["على الألف","على الواو","على الياء","على السطر"],items:[["مَنْشَأ",0],["يَجْرُؤ",1],["المَوَانِئ",2],["بُطْء",3]],fb:"مَنْشَأ: قبلها فتح. يَجْرُؤ: قبلها ضم. المَوَانِئ: قبلها كسر. بُطْء: قبلها سكون."},
+{id:"3-10",type:"mcq",c:2,q:"لماذا كُتبت الهمزة على السطر في كلمة (شَيْء)؟",o:["لأن ما قبلها ساكن","لأن ما قبلها مكسور","لأنها مكسورة","لأن ما قبلها مفتوح"],fb:"الياء في (شَيْء) ساكنة، والهمزة المتطرفة بعد ساكن تُكتب على السطر."}
+]},
+
+{id:4,title:"مراجعة الهمزات",types:"تصويب الخطأ في جملة",
+lesson:{
+ intro:"في هذا التدريب تجتمع الهمزات كلها. الخطوة الأولى دائمًا أن تحدد موقع الهمزة: إن كانت متطرفة فانظر إلى ما قبلها فقط، وإن كانت متوسطة فوازن بين حركتها وحركة ما قبلها.",
+ strength:true,
+ rules:[
+  ["متطرفة","حركة ما قبلها وحدها تحدد رسمها.","مَبْدَأ · تَبَاطُؤ · شاطِئ · جُزْء"],
+  ["متوسطة","نكتبها على ما يناسب أقوى الحركتين.","سَأَل · سُؤَال · سُئِل"],
+  ["مفتوحة بعد ألف ساكنة","تُكتب على السطر (استثناء).","تَسَاءَلَ · قِرَاءَة · عَبَاءَة"],
+  ["مفتوحة بعد واو ساكنة","تُكتب على السطر (استثناء).","مُرُوءَة"]
+ ],
+ examples:[["تسائل","تساءل","الهمزة مفتوحة بعد ألف ساكنة، فتُكتب على السطر."],["قرائة","قراءة","الهمزة مفتوحة بعد ألف ساكنة، فتُكتب على السطر."]],
+ tip:"اقرأ الجملة كاملة أولًا، ثم قف عند كل همزة واسأل: أين موقعها؟"
+},
+questions:[
+{id:"4-1",type:"fix",c:2,s:"جلسنا على الشاطيء نتأمل البحر.",w:"الشاطيء",acc:["الشاطئ","شاطئ"],fb:"الهمزة متطرفة وما قبلها مكسور، فتُكتب على ياء غير منقوطة (نبرة): الشاطئ."},
+{id:"4-2",type:"fix",c:0,s:"تسائلَ الطلابُ عن موعد الرحلة.",w:"تسائلَ",acc:["تساءل"],fb:"الهمزة مفتوحة بعد ألف ساكنة، فتُكتب على السطر: تساءَلَ."},
+{id:"4-3",type:"fix",c:0,s:"قرائةُ الكتبِ غذاءُ العقل.",w:"قرائةُ",acc:["قراءة"],fb:"الهمزة مفتوحة بعد ألف ساكنة، فتُكتب على السطر: قراءَة."},
+{id:"4-4",type:"fix",c:2,s:"هذا جزؤٌ مهمٌّ من الدرس.",w:"جزؤٌ",acc:["جزء"],fb:"الهمزة متطرفة وما قبلها ساكن، فتُكتب على السطر: جزءٌ."},
+{id:"4-5",type:"fix",c:1,s:"سُؤِلَ اللاعبُ عن سرّ الفوز.",w:"سُؤِلَ",acc:["سئل"],fb:"الهمزة مكسورة، والكسرة أقوى الحركات، فتُكتب على نبرة: سُئِلَ."},
+{id:"4-6",type:"fix",c:0,s:"اشتهرَ العربُ بالمرؤةِ والكرم.",w:"بالمرؤةِ",acc:["بالمروءة","المروءة","مروءة"],fb:"الهمزة مفتوحة بعد واو ساكنة، فتُكتب على السطر: المروءَة."},
+{id:"4-7",type:"fix",c:2,s:"يبدؤُ الدوامُ المدرسيُّ صباحًا.",w:"يبدؤُ",acc:["يبدأ"],fb:"الهمزة متطرفة وما قبلها مفتوح (يَبْدَأ)، فتُكتب على الألف: يبدأُ."},
+{id:"4-8",type:"fix",c:2,s:"تهيَّئَ اللاعبون للمباراة.",w:"تهيَّئَ",acc:["تهيأ"],fb:"الهمزة متطرفة وما قبلها مفتوح (الياء المشددة مفتوحة)، فتُكتب على الألف: تهيَّأَ."},
+{id:"4-9",type:"fix",c:1,s:"أجابَ الطالبُ عن الأسألةِ كلِّها.",w:"الأسألةِ",acc:["الأسئلة","أسئلة"],fb:"الهمزة مكسورة وما قبلها ساكن، والكسرة أقوى، فتُكتب على نبرة: الأسئِلة."},
+{id:"4-10",type:"fix",c:0,s:"تفائُلُ الطالبِ سرُّ نجاحه.",w:"تفائُلُ",acc:["تفاؤل"],fb:"الهمزة مضمومة بعد ألف ساكنة، والضمة أقوى من السكون، فتُكتب على الواو: تفاؤُلُ."}
+]},
+
+{id:5,title:"التاء المربوطة والهاء",types:"اختيار من متعدد، إكمال الكلمة، مطابقة",
+lesson:{
+ intro:"يخلط كثير من الطلاب بين التاء المربوطة (ة) والهاء (ه) لأنهما تُنطقان هاءً عند الوقف. والفرق يظهر عند الوصل: صِل الكلمة بما بعدها أو أضف إليها تنوينًا، واستمع.",
+ strength:false,
+ rules:[
+  ["التاء المربوطة (ة)","تُنطق تاءً عند الوصل، وهاءً عند الوقف.","مدرسةٌ كبيرة · قصةٌ قصيرة · حديقةٌ جميلة"],
+  ["هاء الضمير (ه)","تُنطق هاءً في الوصل والوقف، وتعود على اسم.","كتابُه · قلمُه · صافحتُه · وجهُه"],
+  ["الهاء الأصلية (ه)","حرف من بنية الكلمة، يبقى هاءً في كل حال.","فقيه · مياه · شِبْه · انتباه · اشتباه"]
+ ],
+ examples:[["مدرسه","مدرسة","صِلها بما بعدها: «مدرسةٌ كبيرة»، تُنطق تاءً فهي مربوطة."],["قلمة","قلمه","الهاء ضمير يعود على صاحب القلم، تُنطق هاءً دائمًا."]],
+ tip:"قل الكلمة منوّنة: «مدرسةٌ» تسمع تاءً فهي (ة)، و«انتباهٌ» تسمع هاءً فهي (ه)."
+},
+questions:[
+{id:"5-1",type:"mcq",c:3,q:"اختر الكتابة الصحيحة: (ذهبتُ إلى الـ... صباحًا)",o:["مدرسة","مدرسه"],fb:"صِل الكلمة بما بعدها: «مدرسةٌ كبيرةٌ»؛ تُنطق تاءً عند الوصل، فهي تاء مربوطة."},
+{id:"5-2",type:"complete",c:3,s:"أخرجَ الطالبُ كتابـ⬚ من الحقيبة.",o:["ه","ة"],w:"كتابَه",fb:"الهاء هنا ضمير يعود على الطالب (كتابُ الطالب)، وتُنطق هاءً دائمًا: كتابَه."},
+{id:"5-3",type:"complete",c:3,s:"هذه ميا⬚ عذبةٌ باردة.",o:["ه","ة"],w:"مياه",fb:"الهاء في (مياه) أصلية من بنية الكلمة، تُنطق هاءً في الوصل والوقف."},
+{id:"5-4",type:"complete",c:3,s:"رأيتُ وجـ⬚ صديقي مبتسمًا.",o:["ه","ة"],w:"وجه",fb:"الهاء في (وجه) أصلية، تُنطق هاءً عند الوصل: «وجهُ صديقي»."},
+{id:"5-5",type:"complete",c:3,s:"هذه حديقـ⬚ جميلة.",o:["ة","ه"],w:"حديقة",fb:"صِل الكلمة بما بعدها: «حديقةٌ جميلة»؛ تُنطق تاءً، فهي تاء مربوطة."},
+{id:"5-6",type:"match",c:3,q:"طابق كل كلمة بسبب كتابة آخرها:",pairs:[["مدرسة","تاء مربوطة: تُنطق تاءً عند الوصل"],["قلمُه","هاء ضمير متصل"],["اشتباه","هاء أصلية في بنية الكلمة"]],fb:"مدرسة تُنطق تاءً في الوصل، وقلمُه هاؤها ضمير، واشتباه هاؤها من أصل الكلمة."},
+{id:"5-7",type:"mcq",c:3,q:"اختر الكتابة الصحيحة: (قرأتُ ... قصيرةً)",o:["قصة","قصه"],fb:"صِل: «قصةً قصيرةً»؛ تُنطق تاءً عند الوصل، فهي تاء مربوطة."},
+{id:"5-8",type:"complete",c:3,s:"سلّمتُ على المعلم وصافحتُـ⬚.",o:["ه","ة"],w:"صافحتُه",fb:"الهاء ضمير يعود على المعلم، وتُنطق هاءً دائمًا: صافحتُه."},
+{id:"5-9",type:"match",c:3,q:"طابق كل كلمة بسبب كتابة آخرها:",pairs:[["رحلة","تاء مربوطة: تُنطق تاءً عند الوصل"],["بيتُه","هاء ضمير متصل"],["شِبْه","هاء أصلية في بنية الكلمة"]],fb:"رحلةٌ ممتعة: تُنطق تاءً. بيتُه: الهاء ضمير. شِبْه: الهاء من أصل الكلمة."},
+{id:"5-10",type:"mcq",c:3,q:"أي الكلمات الآتية تنتهي بهاء لا بتاء مربوطة؟",o:["انتباه","مكتبة","طاولة","ساحة"],fb:"قل: «انتباهٌ شديد» تسمعها هاءً، فهي هاء أصلية. أما مكتبةٌ وطاولةٌ وساحةٌ فتُنطق تاءً عند الوصل."}
+]},
+
+{id:6,title:"التاء المربوطة والمفتوحة ومراجعة شاملة",types:"أسئلة متنوعة",
+lesson:{
+ intro:"التاء المفتوحة (ت) تُنطق تاءً في الوصل والوقف معًا، أما المربوطة (ة) فتُنطق هاءً عند الوقف. فإذا شككت فقف على الكلمة: إن نطقتها هاءً فهي مربوطة، وإن بقيت تاءً فهي مفتوحة.",
+ strength:false,
+ rules:[
+  ["تاء التأنيث في الفعل","تُكتب مفتوحة دائمًا.","قالتْ · كتبتُ · حضرتِ · نامتْ"],
+  ["جمع المؤنث السالم","تاؤه مفتوحة.","معلمات · طالبات · سيارات"],
+  ["التاء الأصلية في الاسم","تبقى مفتوحة في المفرد وفي جمع التكسير.","بيت · صوت · زيت · أبيات · أصوات"],
+  ["جمع التكسير المنتهي بتاء زائدة","تُكتب مربوطة لأنها تُنطق هاءً عند الوقف.","قُضاة · هُداة · دُعاة · فتاة"]
+ ],
+ examples:[["قالة","قالت","تاء التأنيث المتصلة بالفعل تُكتب مفتوحة دائمًا."],["قضات","قضاة","تُنطق هاءً عند الوقف (قضاه)، فتُكتب مربوطة."]],
+ tip:"قف على الكلمة بصوت مسموع: «قضاه» بالهاء تعني (ة)، و«أصوات» بالتاء تعني (ت)."
+},
+questions:[
+{id:"6-1",type:"fix",c:4,s:"قالةِ الطالبةُ الحقيقة.",w:"قالةِ",acc:["قالت"],fb:"تاء التأنيث المتصلة بالفعل تُكتب مفتوحة دائمًا: قالتِ."},
+{id:"6-2",type:"mcq",c:4,q:"اختر الكتابة الصحيحة: (حكمَ ... بالعدل)",o:["القضاة","القضات"],fb:"قف على الكلمة: «قضاه» تُنطق هاءً، فتُكتب مربوطة: القضاة."},
+{id:"6-3",type:"complete",c:4,s:"حضرتِ المعلما⬚ إلى الاجتماع.",o:["ت","ة"],w:"المعلمات",fb:"(المعلمات) جمع مؤنث سالم، وتاؤه مفتوحة دائمًا."},
+{id:"6-4",type:"classify",c:4,q:"صنّف الكلمات حسب آخرها:",cats:["تاء مربوطة","تاء مفتوحة","هاء"],items:[["فتاة",0],["أصوات",1],["شِفاه",2],["كتبتْ",1]],fb:"فتاة: تُنطق هاءً عند الوقف. أصوات: تاء أصلية (صوت). شِفاه: هاء أصلية. كتبتْ: تاء التأنيث في الفعل."},
+{id:"6-5",type:"fix",c:4,s:"سكنّا في بيةٍ واسع.",w:"بيةٍ",acc:["بيت"],fb:"التاء في (بيت) أصلية في بنية الكلمة، وتُنطق تاءً عند الوقف، فتُكتب مفتوحة."},
+{id:"6-6",type:"mcq",c:4,q:"لماذا كُتبت التاء مفتوحة في كلمة (أبيات)؟",o:["لأنها تاء أصلية في مفردها (بيت)","لأنها جمع مؤنث سالم","لأنها تاء التأنيث في الفعل","لأنها تُنطق هاءً عند الوقف"],fb:"(أبيات) جمع تكسير لكلمة (بيت)، والتاء أصلية فيها، فتبقى مفتوحة."},
+{id:"6-7",type:"mcq",c:4,q:"اختر الكتابة الصحيحة: (المعلمون ... إلى الخير)",o:["هُداة","هُدات"],fb:"قف على الكلمة: «هُداه» تُنطق هاءً، فتُكتب مربوطة: هُداة."},
+{id:"6-8",type:"fix",c:0,s:"طرحَ المعلمُ مسئلةً صعبة.",w:"مسئلةً",acc:["مسألة"],fb:"مراجعة: الهمزة مفتوحة وما قبلها ساكن، والفتحة أقوى، فتُكتب على الألف: مسألةً."},
+{id:"6-9",type:"match",c:4,q:"طابق كل كلمة بسبب كتابة التاء مفتوحة:",pairs:[["قالتْ","تاء التأنيث المتصلة بالفعل"],["معلمات","جمع مؤنث سالم"],["صوت","تاء أصلية في الاسم"]],fb:"التاء المفتوحة تكون في الفعل، وفي جمع المؤنث السالم، وفي الأسماء التي تاؤها من أصل الكلمة."},
+{id:"6-10",type:"complete",c:1,s:"الطالبُ المجتهدُ متفا⬚ـلٌ بالنجاح.",o:["ئ","ؤ","أ","ء"],w:"متفائِل",fb:"مراجعة: الهمزة مكسورة بعد ألف ساكنة، والكسرة أقوى، فتُكتب على نبرة: متفائِلٌ."}
+]}
+];
+
+</script>
+<script>
+{
+/* رابط خادم Google Apps Script بعد نشره. إذا تُرك فارغًا تعمل المنصة في وضع التجربة. */
+const API_URL="https://script.google.com/macros/s/AKfycbyACOC-grsyJFcFi04TXhPMWxAvVpMkvhy-Jkc-MTFsroo3xvq8i8kEHlgcWmZUpEsxpg/exec";
+const DEMO=!API_URL||API_URL.startsWith("/*");
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=t=>String(t||"").replace(/[ً-ْٰـ]/g,"").replace(/\s+/g,"").replace(/[.،,؛]/g,"").trim();
+const QBY={};TRAININGS.forEach(t=>t.questions.forEach(q=>{q.t=t.id;QBY[q.id]=q}));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2600)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const fmtDate=d=>{try{return new Date(d).toLocaleString("ar-AE",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}catch(e){return d}};
+
+/* ---------- الخادم (أو وضع التجربة) ---------- */
+const DEMO_STU=[["s1","4821","طالب تجريبي 1","10/1"],["s2","7354","طالب تجريبي 2","10/1"],["s3","1946","طالب تجريبي 3","10/1"],["s4","6072","طالب تجريبي 4","10/3"],["s5","3518","طالب تجريبي 5","10/3"]];
+async function api(action,body={}){
+  if(DEMO)return demoApi(action,body);
+  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...body})});
+  return r.json();
+}
+function demoApi(action,b){
+  const all=store.get("imlaa-demo-attempts")||[];
+  const find=u=>DEMO_STU.find(s=>s[0]===u);
+  if(action==="login"){const u=String(b.u||"").trim().toLowerCase();const s=find(u);
+    if(!s||s[1]!==String(b.p||"").trim())return{ok:false,error:"اسم المستخدم أو كلمة المرور غير صحيحة"};
+    return{ok:true,token:u+".demo",u,name:s[2],section:s[3],attempts:all.filter(a=>a.u===u)}}
+  const tu=String(b.token||"").replace(/\.demo$/,"");
+  if(action==="me"){const s=find(tu);if(!s)return{ok:false};return{ok:true,u:tu,name:s[2],section:s[3],attempts:all.filter(a=>a.u===tu)}}
+  if(action==="submit"){const s=find(tu);const n=all.filter(a=>a.u===tu&&a.t===b.t).length+1;
+    all.push({date:new Date().toISOString(),u:tu,name:s[2],section:s[3],t:b.t,n,score:b.score,total:b.total,dur:b.dur,wrong:b.wrong,ans:b.ans});store.set("imlaa-demo-attempts",all);return{ok:true,n}}
+  if(action==="admin"){if(b.pass!=="admin")return{ok:false,error:"كلمة مرور المشرف غير صحيحة (في وضع التجربة: admin)"};
+    return{ok:true,students:DEMO_STU.map(s=>({u:s[0],name:s[2],section:s[3],active:true})),attempts:all}}
+}
+
+/* ---------- الحالة والتنقل ---------- */
+let ME=null,ADMIN=null,Q=null,TOK=store.get("imlaa-token");
+const VIEWS=["vLogin","vHome","vLesson","vQuiz","vRes","vLog","vAdmin"];
+function show(v){VIEWS.forEach(x=>$("#"+x).hidden=x!==v);window.scrollTo(0,0);
+  const inS=!!ME&&v!=="vLogin"&&v!=="vAdmin";$("#blog").hidden=!inS;$("#bout").hidden=!(inS||v==="vAdmin");
+  $("#who").textContent=v==="vAdmin"?"لوحة المشرف":inS?`${ME.name} · ${ME.section}`:""}
+$("#demo").hidden=!DEMO;
+
+/* ---------- الدخول ---------- */
+let adminMode=false;
+function setLoginMode(a){adminMode=a;$("#lt").textContent=a?"دخول المشرف":"دخول الطالب";
+  $("#ls").textContent=a?"هذه الصفحة للمعلم فقط: تعرض نتائج الطلاب وتقارير الأخطاء.":"اكتب اسم المستخدم وكلمة المرور اللذين أعطاك إياهما معلمك.";
+  $("#ustu").hidden=a;$("#lswap").textContent=a?"العودة إلى دخول الطالب":"دخول المعلم (المشرف)";$("#lerr").textContent="";$("#lp").value=""}
+$("#lswap").onclick=()=>setLoginMode(!adminMode);
+$("#flogin").addEventListener("submit",async e=>{
+  e.preventDefault();const b=$("#lbtn");b.disabled=true;b.textContent="جارٍ الدخول…";$("#lerr").textContent="";
+  try{
+    if(adminMode){const r=await api("admin",{pass:$("#lp").value});
+      if(!r.ok)throw new Error(r.error);ADMIN={pass:$("#lp").value,...r};renderAdmin()}
+    else{const r=await api("login",{u:$("#lu").value,p:$("#lp").value});
+      if(!r.ok)throw new Error(r.error);ME=r;TOK=r.token;store.set("imlaa-token",TOK);renderHome()}
+  }catch(err){$("#lerr").textContent=err.message||"تعذّر الاتصال، تحقق من الإنترنت وحاول مرة أخرى"}
+  b.disabled=false;b.textContent="دخول";
+});
+$("#bout").onclick=()=>{ME=null;ADMIN=null;TOK=null;store.del("imlaa-token");setLoginMode(false);$("#lu").value="";show("vLogin")};
+$("#blog").onclick=()=>renderLog();
+
+/* ---------- الصفحة الرئيسية للطالب ---------- */
+function stats(t){const a=ME.attempts.filter(x=>x.t===t);if(!a.length)return null;
+  const best=Math.max(...a.map(x=>Math.round(x.score/x.total*100)));return{count:a.length,best,first:Math.round(a[0].score/a[0].total*100)}}
+function renderHome(){
+  $("#hname").textContent=`أهلًا ${ME.name}`;
+  const done=TRAININGS.filter(t=>stats(t.id)).length;
+  $("#hprog").textContent=`أنجزت ${done} من ${TRAININGS.length} تدريبات`;$("#hbar").style.width=(done/TRAININGS.length*100)+"%";
+  $("#tgrid").innerHTML=TRAININGS.map(t=>{const s=stats(t.id);
+    return `<div class="card tc"><span class="n">${t.id}</span><h3>${esc(t.title)}</h3><span class="mute" style="font-size:15px">${esc(t.types)} · ١٠ أسئلة</span>
+    <span class="st ${s?"done":"mute"}">${s?`✓ أفضل نتيجة: ${s.best}% · عدد المحاولات: ${s.count}`:"لم تبدأ بعد"}</span>
+    <div class="acts"><button class="btn pri" data-les="${t.id}">${s?"راجع الدرس":"ابدأ بالدرس"}</button>${s?`<button class="btn" data-go="${t.id}">تدرّب مرة أخرى</button>`:""}</div></div>`}).join("");
+  show("vHome");
+}
+$("#tgrid").addEventListener("click",e=>{const l=e.target.closest("[data-les]"),g=e.target.closest("[data-go]");if(l)renderLesson(+l.dataset.les);if(g)startQuiz(+g.dataset.go)});
+
+/* ---------- الدرس ---------- */
+function renderLesson(id){
+  const t=TRAININGS.find(x=>x.id===id),L=t.lesson;
+  $("#lwrap").innerHTML=`<button class="btn" data-back>→ التدريبات</button>
+  <div class="mute" style="margin-top:14px;font-weight:700">التدريب ${t.id} · الدرس</div>
+  <h2>${esc(t.title)}</h2><p style="max-width:70ch;margin:0">${esc(L.intro)}</p>
+  ${L.strength?`<div class="ladder" aria-label="ترتيب قوة الحركات من الأقوى إلى الأضعف">
+    <div style="background:#7a1426">الكسرة<b>ئ</b>الأقوى</div><div style="background:#a8321f">الضمة<b>ؤ</b></div>
+    <div style="background:#e8611a">الفتحة<b>أ</b></div><div style="background:#c99a2e">السكون<b>ء</b>الأضعف</div></div>`:""}
+  <div class="rules">${L.rules.map(r=>`<div class="rule"><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p><div class="ex">${esc(r[2])}</div></div>`).join("")}</div>
+  <h3 style="margin:0 0 6px">أخطاء شائعة</h3>
+  <div class="exs">${L.examples.map(x=>`<div class="exr"><span class="w">${esc(x[0])}</span><span>←</span><span class="r">${esc(x[1])}</span><span class="mute" style="font-size:15px">${esc(x[2])}</span></div>`).join("")}</div>
+  <div class="tip"><b>نصيحة:</b> ${esc(L.tip)}</div>
+  <button class="btn fl" data-go="${t.id}" style="min-width:220px">ابدأ التدريب ←</button>`;
+  show("vLesson");
+}
+$("#lwrap").addEventListener("click",e=>{if(e.target.closest("[data-back]"))renderHome();const g=e.target.closest("[data-go]");if(g)startQuiz(+g.dataset.go)});
+
+/* ---------- التدريب ---------- */
+function startQuiz(id){
+  const t=TRAININGS.find(x=>x.id===id);
+  Q={t,i:0,res:[],ans:{},start:Date.now(),checked:false,sel:null,
+     order:t.questions.map(q=>(q.type==="mcq"||q.type==="complete")?shuffle(q.o):q.type==="match"?shuffle(q.pairs.map(p=>p[1])):null)};
+  renderQ();show("vQuiz");
+}
+function renderQ(){
+  const t=Q.t,q=t.questions[Q.i],ord=Q.order[Q.i];Q.checked=false;
+  Q.sel=q.type==="classify"?q.items.map(()=>null):q.type==="match"?q.pairs.map(()=>""):null;
+  $("#qtt").textContent=`التدريب ${t.id}: ${t.title}`;$("#qnum").textContent=`· السؤال ${Q.i+1} من ${t.questions.length}`;
+  $("#dots").innerHTML=t.questions.map((_,k)=>`<i class="${k<Q.i?(Q.res[k]?"ok":"no"):k===Q.i?"cur":""}"></i>`).join("");
+  let body="";
+  if(q.type==="mcq")body=`<p class="qp">${esc(q.q)}</p><div class="opts">${ord.map(o=>`<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  if(q.type==="complete"){const[a,b]=q.s.split("⬚");body=`<p class="qp">أكمل الكلمة بالحرف المناسب:</p><div class="sent">${esc(a)}<span class="gap" id="gap">؟</span>${esc(b)}</div><div class="opts">${ord.map(o=>`<button class="opt letters" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
+  if(q.type==="fix"){const k=q.s.indexOf(q.w);body=`<p class="qp">في الجملة كلمة فيها خطأ إملائي، اكتبها صحيحة:</p><div class="sent">${esc(q.s.slice(0,k))}<mark>${esc(q.w)}</mark>${esc(q.s.slice(k+q.w.length))}</div>
+    <label for="fixin" class="mute" style="display:block;font-weight:700;margin-bottom:6px">الكتابة الصحيحة للكلمة المظللة:</label><input id="fixin" class="fixin" autocomplete="off" spellcheck="false">`}
+  if(q.type==="classify")body=`<p class="qp">${esc(q.q)}</p><div class="cls">${q.items.map((it,k)=>`<div class="crow" id="cr${k}"><span class="wd">${esc(it[0])}</span><div class="chips">${q.cats.map((c,j)=>`<button class="chip" data-ci="${k}" data-cj="${j}">${esc(c)}</button>`).join("")}</div></div>`).join("")}</div>`;
+  if(q.type==="match")body=`<p class="qp">${esc(q.q)}</p><div class="cls">${q.pairs.map((p,k)=>`<div class="mrow" id="mr${k}"><span class="ar" style="font-weight:700">${esc(p[0])}</span><select data-mi="${k}" aria-label="اختر ما يطابق ${esc(p[0])}"><option value="">اختر…</option>${ord.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div>`).join("")}</div>`;
+  $("#qcard").innerHTML=body+`<div id="fbox"></div><div class="qact"><button class="btn pri" id="bcheck" disabled>تحقّق من إجابتي</button></div>`;
+  const fi=$("#fixin");if(fi){fi.addEventListener("input",()=>$("#bcheck").disabled=!fi.value.trim());fi.addEventListener("keydown",e=>{if(e.key==="Enter"&&fi.value.trim())check()});fi.focus()}
+}
+function ready(){const q=Q.t.questions[Q.i];
+  if(q.type==="classify")return Q.sel.every(v=>v!==null);if(q.type==="match")return Q.sel.every(v=>v);return Q.sel!=null}
+$("#qcard").addEventListener("click",e=>{
+  if(e.target.closest("#bcheck"))return check();
+  if(e.target.closest("#bnext"))return next();
+  if(Q.checked)return;
+  const q=Q.t.questions[Q.i];
+  const o=e.target.closest("[data-o]");
+  if(o){Q.sel=o.dataset.o;document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",b===o));if(q.type==="complete")$("#gap").textContent=Q.sel}
+  const c=e.target.closest("[data-ci]");
+  if(c){const k=+c.dataset.ci;Q.sel[k]=+c.dataset.cj;document.querySelectorAll(`[data-ci="${k}"]`).forEach(b=>b.classList.toggle("sel",b===c))}
+  $("#bcheck").disabled=!ready();
+});
+$("#qcard").addEventListener("change",e=>{const s=e.target.closest("[data-mi]");if(s){Q.sel[+s.dataset.mi]=s.value;$("#bcheck").disabled=!ready()}});
+
+function check(){
+  if(Q.checked)return;const q=Q.t.questions[Q.i];let ok=false,given="",right="";
+  if(q.type==="mcq"||q.type==="complete"){ok=Q.sel===q.o[0];given=Q.sel;right=q.type==="complete"?q.w:q.o[0];
+    document.querySelectorAll(".opt").forEach(b=>{if(b.dataset.o===q.o[0])b.classList.add("right");else if(b.dataset.o===Q.sel)b.classList.add("wrong")});
+    if(q.type==="complete")$("#gap").textContent=Q.sel}
+  if(q.type==="fix"){given=$("#fixin").value.trim();ok=q.acc.some(a=>norm(a)===norm(given));right=q.acc[0];$("#fixin").readOnly=true;
+    $("#fixin").style.borderColor=ok?"var(--ok)":"var(--bad)"}
+  if(q.type==="classify"){const res=q.items.map((it,k)=>Q.sel[k]===it[1]);ok=res.every(Boolean);
+    res.forEach((r,k)=>{$("#cr"+k).classList.add(r?"right":"wrong");document.querySelectorAll(`[data-ci="${k}"]`).forEach(b=>{if(+b.dataset.cj===q.items[k][1]&&!r)b.style.outline="2px solid var(--ok)"})});
+    given=q.items.map((it,k)=>`${it[0]}: ${q.cats[Q.sel[k]]}`).join("، ");right=q.items.map(it=>`${it[0]}: ${q.cats[it[1]]}`).join("، ")}
+  if(q.type==="match"){const res=q.pairs.map((p,k)=>Q.sel[k]===p[1]);ok=res.every(Boolean);
+    res.forEach((r,k)=>$("#mr"+k).classList.add(r?"right":"wrong"));document.querySelectorAll("[data-mi]").forEach(s=>s.disabled=true);
+    given=q.pairs.map((p,k)=>`${p[0]} ← ${Q.sel[k]}`).join("، ");right=q.pairs.map(p=>`${p[0]} ← ${p[1]}`).join("، ")}
+  Q.checked=true;Q.res[Q.i]=ok;if(!ok)Q.ans[q.id]=given;
+  $("#fbox").innerHTML=`<div class="fb ${ok?"ok":"no"}" role="status"><b>${ok?"✓ إجابة صحيحة، أحسنت!":"✗ إجابة غير صحيحة"}</b>${ok?"":`<div>الصواب: <strong class="${q.type==="classify"||q.type==="match"?"":"ar"}">${esc(right)}</strong></div>`}<div>${esc(q.fb)}</div></div>`;
+  $(".qact").innerHTML=`<button class="btn fl" id="bnext">${Q.i<Q.t.questions.length-1?"السؤال التالي ←":"عرض النتيجة"}</button>`;
+  $("#bnext").focus();
+  document.querySelectorAll("#dots i")[Q.i].className=ok?"ok":"no";
+}
+function next(){if(Q.i<Q.t.questions.length-1){Q.i++;renderQ()}else finish()}
+
+async function finish(){
+  const t=Q.t,score=Q.res.filter(Boolean).length,total=t.questions.length,pct=Math.round(score/total*100);
+  const wrong=t.questions.filter((q,k)=>!Q.res[k]).map(q=>q.id),dur=Math.round((Date.now()-Q.start)/1000);
+  const msg=pct>=90?"ممتاز! أتقنت قواعد هذا التدريب.":pct>=70?"أداء جيد، راجع الأخطاء القليلة أدناه.":pct>=50?"أنت على الطريق، راجع القواعد ثم أعد التدريب.":"راجع الدرس مرة أخرى، ثم أعد التدريب.";
+  $("#rwrap").innerHTML=`<div class="rtop"><div class="ring" style="--p:${pct}"><div><div><b>${pct}%</b><div class="mute" style="font-size:14px">${score} من ${total}</div></div></div></div>
+  <div><div class="mute" style="font-weight:700">التدريب ${t.id}: ${esc(t.title)}</div><h2>${msg}</h2><div class="saving" id="saving">جارٍ حفظ نتيجتك…</div></div></div>
+  ${wrong.length?`<h3 style="margin:0">أخطاؤك في هذا التدريب <span class="mute" style="font-size:15px">(أُضيفت إلى سجل أخطائك، دوّنها في سجلك الشخصي)</span></h3><div class="wl">${wrong.map(id=>wrongItem(id,Q.ans[id])).join("")}</div>`:`<p>لم تخطئ في أي سؤال. 🌟</p>`}
+  <div class="ract"><button class="btn pri" data-go="${t.id}">أعد التدريب</button><button class="btn" data-les="${t.id}">راجع الدرس</button><button class="btn" data-home>التدريبات</button></div>`;
+  show("vRes");
+  const body={token:TOK,t:t.id,score,total,dur,wrong,ans:Q.ans};
+  for(let tries=0;tries<3;tries++){
+    try{const r=await api("submit",body);if(!r.ok)throw new Error(r.error);
+      ME.attempts.push({date:new Date().toISOString(),u:ME.u,t:t.id,n:r.n,score,total,dur,wrong,ans:Q.ans});
+      $("#saving").textContent=`✓ حُفظت نتيجتك (المحاولة ${r.n}) وأُرسلت إلى معلمك.`;$("#saving").style.color="var(--ok)";return}
+    catch(err){$("#saving").textContent=`تعذّر الحفظ: ${err.message||"مشكلة في الاتصال"}… إعادة المحاولة`;await new Promise(r=>setTimeout(r,1500*(tries+1)))}
+  }
+  $("#saving").innerHTML=`<span style="color:var(--bad)">لم تُحفظ النتيجة. تحقق من الإنترنت ثم اضغط</span> <button class="btn" id="bretry" style="min-height:36px">حفظ مرة أخرى</button>`;
+  $("#bretry").onclick=()=>{api("submit",body).then(r=>{if(r.ok){ME.attempts.push({date:new Date().toISOString(),t:t.id,n:r.n,score,total,dur,wrong,ans:Q.ans});$("#saving").textContent="✓ حُفظت نتيجتك.";}else toast(r.error)}).catch(()=>toast("ما زال الاتصال متعذرًا"))};
+}
+function wrongItem(id,given){const q=QBY[id];if(!q)return"";
+  const prompt=q.type==="fix"?q.s:q.type==="complete"?q.s.replace("⬚","…"):q.q;
+  const right=q.type==="fix"?q.acc[0]:q.type==="complete"?q.w:q.type==="mcq"?q.o[0]:q.type==="classify"?q.items.map(it=>`${it[0]}: ${q.cats[it[1]]}`).join("، "):q.pairs.map(p=>`${p[0]} ← ${p[1]}`).join("، ");
+  return `<div class="wi"><div><b>${esc(prompt)}</b></div>${given?`<div class="a">إجابتك: <s>${esc(given)}</s></div>`:""}<div class="a">الصواب: <strong>${esc(right)}</strong></div><div class="rl">القاعدة: ${esc(q.fb)}</div></div>`}
+$("#rwrap").addEventListener("click",e=>{const g=e.target.closest("[data-go]"),l=e.target.closest("[data-les]");if(g)startQuiz(+g.dataset.go);if(l)renderLesson(+l.dataset.les);if(e.target.closest("[data-home]"))renderHome()});
+
+/* ---------- سجل الأخطاء الشخصي ---------- */
+function renderLog(){
+  const last={};ME.attempts.forEach(a=>last[a.t]=a);
+  const groups={};Object.values(last).forEach(a=>(a.wrong||[]).forEach(id=>{const q=QBY[id];if(!q)return;(groups[q.c]=groups[q.c]||[]).push([id,(a.ans||{})[id]])}));
+  const n=Object.values(groups).reduce((s,g)=>s+g.length,0);
+  $("#logwrap").innerHTML=`<button class="btn" data-home>→ التدريبات</button><h2 style="margin-top:14px">سجل أخطائي</h2>
+  <p class="mute" style="max-width:70ch">الأخطاء من آخر محاولة في كل تدريب. عندما تعيد التدريب وتصحّحها تختفي من هنا.</p>
+  ${n?CATS.map((c,i)=>groups[i]?`<h3 style="margin:18px 0 0">${esc(c)} <span class="mute" style="font-size:15px">(${groups[i].length})</span></h3><div class="wl">${groups[i].map(([id,g])=>wrongItem(id,g)).join("")}</div>`:"").join(""):`<div class="card" style="margin-top:14px">${ME.attempts.length?"لا توجد أخطاء في آخر محاولاتك. أحسنت! 🌟":"لم تحل أي تدريب بعد. ابدأ بالتدريب الأول."}</div>`}`;
+  show("vLog");
+}
+$("#logwrap").addEventListener("click",e=>{if(e.target.closest("[data-home]"))renderHome()});
+
+/* ---------- لوحة المشرف ---------- */
+let AF={sec:"",t:"",mode:"first"};
+function renderAdmin(){
+  const D=ADMIN,secs=[...new Set(D.students.map(s=>s.section))].sort();
+  const studs=D.students.filter(s=>!AF.sec||s.section===AF.sec);
+  const su=new Set(studs.map(s=>s.u));
+  let att=D.attempts.filter(a=>su.has(a.u)&&(!AF.t||a.t===+AF.t));
+  const pick={};att.forEach(a=>{const k=a.u+"|"+a.t,p=pick[k];const pc=a.score/a.total;
+    if(!p)pick[k]=a;else if(AF.mode==="best"?pc>p.score/p.total:AF.mode==="last"?true:false)pick[k]=a});
+  const sel=Object.values(pick);
+  const avg=sel.length?Math.round(sel.reduce((s,a)=>s+a.score/a.total,0)/sel.length*100):0;
+  const active=new Set(att.map(a=>a.u)).size;
+  // نسب الخطأ حسب النوع
+  const catT=CATS.map(()=>0),catW=CATS.map(()=>0),qW={},qT={};
+  sel.forEach(a=>{const tr=TRAININGS.find(x=>x.id===a.t);if(!tr)return;const w=new Set(a.wrong||[]);
+    tr.questions.forEach(q=>{catT[q.c]++;qT[q.id]=(qT[q.id]||0)+1;if(w.has(q.id)){catW[q.c]++;qW[q.id]=(qW[q.id]||0)+1}})});
+  const miss=Object.keys(qW).map(id=>[id,qW[id],qT[id]]).sort((a,b)=>b[1]/b[2]-a[1]/a[2]||b[1]-a[1]).slice(0,10);
+  const cls=p=>p>=80?"hi":p>=50?"md":"lo";
+  const cell=(u,t)=>{const k=u+"|"+t,a=pick[k];if(!a)return`<td class="num mute">—</td>`;const p=Math.round(a.score/a.total*100);
+    const n=D.attempts.filter(x=>x.u===u&&x.t===t).length;return`<td class="num"><span class="pill ${cls(p)}" title="عدد المحاولات: ${n}">${p}%</span>${n>1?`<sub class="mute"> ×${n}</sub>`:""}</td>`};
+  const ts=AF.t?TRAININGS.filter(t=>t.id===+AF.t):TRAININGS;
+  $("#awrap").innerHTML=`<h2>تقارير المنصة</h2><p class="mute" style="margin:0">نتائج الطلاب ونسب الأخطاء حسب نوعها، لمتابعة التقويم التكويني الأسبوعي.</p>
+  <div class="fil">
+    <label>الشعبة<select id="fsec"><option value="">كل الشعب</option>${secs.map(s=>`<option ${s===AF.sec?"selected":""}>${esc(s)}</option>`).join("")}</select></label>
+    <label>التدريب<select id="ft"><option value="">كل التدريبات</option>${TRAININGS.map(t=>`<option value="${t.id}" ${String(t.id)===AF.t?"selected":""}>${t.id}. ${esc(t.title)}</option>`).join("")}</select></label>
+    <label>المحاولة المحتسبة<select id="fm"><option value="first" ${AF.mode==="first"?"selected":""}>المحاولة الأولى</option><option value="best" ${AF.mode==="best"?"selected":""}>أفضل محاولة</option><option value="last" ${AF.mode==="last"?"selected":""}>آخر محاولة</option></select></label>
+    <button class="btn" id="brefresh">تحديث البيانات</button><button class="btn" id="bcsv">نسخ النتائج (CSV)</button>
+  </div>
+  <div class="kpis">
+    <div class="card kpi"><b>${studs.length}</b><span>طالبًا مسجلًا</span></div>
+    <div class="card kpi"><b>${active}</b><span>طالبًا حلّوا تدريبًا واحدًا على الأقل</span></div>
+    <div class="card kpi"><b>${att.length}</b><span>محاولة</span></div>
+    <div class="card kpi"><b>${avg}%</b><span>متوسط الدرجات (${AF.mode==="first"?"المحاولة الأولى":AF.mode==="best"?"أفضل محاولة":"آخر محاولة"})</span></div>
+  </div>
+  <div class="two">
+    <div class="card"><h3>نسبة الخطأ حسب نوع الخطأ</h3>${CATS.map((c,i)=>{const p=catT[i]?Math.round(catW[i]/catT[i]*100):null;
+      return`<div class="brow"><span>${esc(c)}</span><span class="tr"><span style="width:${p||0}%"></span></span><span class="v">${p==null?"—":p+"%"}</span></div>`}).join("")}
+      <p class="mute" style="font-size:14px;margin:4px 0 0">النسبة = الإجابات الخاطئة ÷ كل الإجابات في هذا النوع.</p></div>
+    <div class="card"><h3>أكثر الأسئلة خطأً</h3>${miss.length?`<div class="scroll"><table class="miss"><thead><tr><th>السؤال</th><th>نسبة الخطأ</th></tr></thead><tbody>${miss.map(([id,w,t])=>{const q=QBY[id];
+      const txt=q.type==="fix"?q.s:q.type==="complete"?q.s.replace("⬚","…"):q.q+(q.type==="mcq"?" ("+q.o[0]+")":"");
+      return`<tr><td><span class="mute">${id}</span> ${esc(txt)}</td><td class="num">${Math.round(w/t*100)}% <span class="mute">(${w}/${t})</span></td></tr>`}).join("")}</tbody></table></div>`:`<p class="mute">لا توجد بيانات بعد.</p>`}</div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h3>نتائج الطلاب</h3><div class="scroll" style="max-height:70vh"><table>
+    <thead><tr><th>الطالب</th><th>الشعبة</th>${ts.map(t=>`<th title="${esc(t.title)}">ت${t.id}</th>`).join("")}</tr></thead>
+    <tbody>${studs.map(s=>`<tr><td>${esc(s.name)} <span class="mute" dir="ltr">${esc(s.u)}</span></td><td>${esc(s.section)}</td>${ts.map(t=>cell(s.u,t.id)).join("")}</tr>`).join("")||`<tr><td colspan="8" class="mute">لا يوجد طلاب.</td></tr>`}</tbody></table></div></div>
+  <div class="card"><h3>آخر المحاولات</h3><div class="scroll" style="max-height:60vh"><table><thead><tr><th>الوقت</th><th>الطالب</th><th>الشعبة</th><th>التدريب</th><th>المحاولة</th><th>الدرجة</th><th>المدة</th></tr></thead>
+    <tbody>${att.slice().reverse().slice(0,200).map(a=>`<tr><td>${esc(fmtDate(a.date))}</td><td>${esc(a.name)}</td><td>${esc(a.section)}</td><td class="num">${a.t}</td><td class="num">${a.n}</td><td class="num"><span class="pill ${cls(Math.round(a.score/a.total*100))}">${a.score}/${a.total}</span></td><td class="num">${Math.floor((a.dur||0)/60)}:${String((a.dur||0)%60).padStart(2,"0")}</td></tr>`).join("")||`<tr><td colspan="7" class="mute">لا توجد محاولات بعد.</td></tr>`}</tbody></table></div></div>`;
+  show("vAdmin");
+}
+$("#awrap").addEventListener("change",e=>{if(e.target.id==="fsec")AF.sec=e.target.value;if(e.target.id==="ft")AF.t=e.target.value;if(e.target.id==="fm")AF.mode=e.target.value;renderAdmin()});
+$("#awrap").addEventListener("click",async e=>{
+  if(e.target.id==="brefresh"){e.target.disabled=true;try{const r=await api("admin",{pass:ADMIN.pass});if(r.ok){ADMIN={pass:ADMIN.pass,...r};renderAdmin();toast("تم تحديث البيانات")}else toast(r.error)}catch(err){toast("تعذّر الاتصال")}e.target.disabled=false}
+  if(e.target.id==="bcsv"){
+    const rows=[["اسم المستخدم","اسم الطالب","الشعبة","التدريب","رقم المحاولة","الدرجة","من","النسبة","المدة بالثواني","التاريخ",...CATS.map(c=>"أخطاء: "+c)]];
+    ADMIN.attempts.forEach(a=>{const cw=CATS.map(()=>0);(a.wrong||[]).forEach(id=>{const q=QBY[id];if(q)cw[q.c]++});
+      rows.push([a.u,a.name,a.section,a.t,a.n,a.score,a.total,Math.round(a.score/a.total*100),a.dur,a.date,...cw])});
+    const csv=rows.map(r=>r.map(v=>`"${String(v??"").replace(/"/g,'""')}"`).join(",")).join("\n");
+    try{await navigator.clipboard.writeText(csv);toast("نُسخت النتائج، الصقها في Excel أو Google Sheets")}catch(err){toast("تعذّر النسخ من هذا المتصفح")}
+  }
+});
+
+/* ---------- البدء ---------- */
+(async()=>{
+  if(TOK){try{const r=await api("me",{token:TOK});if(r.ok){ME={...r,token:TOK};renderHome();return}}catch(e){}store.del("imlaa-token");TOK=null}
+  show("vLogin");
+})();
+}
+</script>
+</body>
+</html>
